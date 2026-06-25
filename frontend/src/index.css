@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    font-family: 'American Typewriter', 'Courier Prime', 'Courier New', monospace;
+    background: #ffffff;
+    color: #1c1a16;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #1c1a16;
+    color: #f4f1ea;
+  }
+}
+
+/* Shop dropdown option: leading dot appears on hover, row inverts */
+.pii-opt {
+  position: relative;
+}
+.pii-opt::before {
+  content: '\2022';
+  position: absolute;
+  left: 16px;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.pii-opt:hover::before {
+  opacity: 1;
+}
